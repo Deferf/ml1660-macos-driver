@@ -1,0 +1,8 @@
+# build scratch
+*.o
+optimized/
+debug/
+*.ras
+*.qpdl
+*.log
+.DS_Store

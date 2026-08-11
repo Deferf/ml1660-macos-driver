@@ -1,0 +1,41 @@
+--- module.mk
++++ module.mk
+@@ -28,13 +28,13 @@
+ 
+ 
+ # Flags
+-CXXFLAGS		+= `pkg-config --cflags cups` -Iinclude -Wall -I/opt/local/include
++CXXFLAGS		+= `cups-config --cflags` -Iinclude -Wall
+ DEBUG_CXXFLAGS		+= -DDEBUG  -DDUMP_CACHE
+ OPTIM_CXXFLAGS 		+= -g
+-rastertoqpdl_LDFLAGS	:= $(LDFLAGS) -L/opt/local/lib
+-rastertoqpdl_LIBS	:= `pkg-config --libs cups` -lcupsimage
++rastertoqpdl_LDFLAGS	:= $(LDFLAGS)
++rastertoqpdl_LIBS	:= `cups-config --libs` -lcupsimage
+ pstoqpdl_LDFLAGS	:= $(LDFLAGS)
+-pstoqpdl_LIBS		:= `pkg-config --libs cups` -lcupsimage
++pstoqpdl_LIBS		:= `cups-config --libs` -lcupsimage
+ 
+ 
+ # Update compilation flags with defined options
+@@ -56,16 +56,16 @@
+ 
+ 
+ # Get some information
+-CUPSFILTER		:= `pkg-config --variable=cups_serverbin cups`/filter
+-CUPSPPD			?= `pkg-config --variable=cups_datadir cups`/model
+-CUPSDRV			?= `pkg-config --variable=cups_datadir cups`/drv
++CUPSFILTER		:= `cups-config --serverbin`/filter
++CUPSPPD			?= `cups-config --datadir`/model
++CUPSDRV			?= `cups-config --datadir`/drv
+ ifeq ($(ARCHI),Darwin)
+ PSTORASTER		:= pstocupsraster
+ else
+ PSTORASTER		:= pstoraster
+ endif
+ GSTORASTER		:= gstoraster
+-CUPSPROFILE			:= `pkg-config --variable=cups_datadir cups`/profiles
++CUPSPROFILE			:= `cups-config --datadir`/profiles
+ export CUPSFILTER CUPSPPD CUPSDRV
+ 
+ 
